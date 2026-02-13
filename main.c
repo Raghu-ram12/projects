@@ -1,7 +1,8 @@
 #include<stdio.h>
 #include<stdlib.h>
 #include<math.h>
-# define g 5
+# define g 9.81
+# define pi 3.14159265359
 int main(){
     
      float initial_velocity;
@@ -13,7 +14,7 @@ int main(){
      scanf("%f",&theta);
      float theta_rad = theta * 3.14 / 180.0;
      float Time_of_flight=(2*initial_velocity*sin(theta_rad))/g;
-     
+
     float time =0;
     float dt=0.1;
     
@@ -46,10 +47,12 @@ int main(){
   }
   
    fprintf(gp,"set title 'trajectory of the projectile'\n");
-   fprintf(gp,"set xlabel 'time(t)'\n");
-   fprintf(gp,"set ylabel 'height(h)'\n");
+   fprintf(gp,"set xlabel 'x(m)'\n");
+   fprintf(gp,"set ylabel 'y(m)'\n");
    fprintf(gp,"plot 'data.txt' with lines\n");
    fflush(gp);
+    pclose(gp);
+    getchar();
 
-   getchar();
+    
 }
